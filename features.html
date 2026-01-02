@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bootstrap 5.2 Advanced Features Demo (CDN)</title>
+
+  <!-- Bootstrap 5.2.3 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Small extra styling for the demo page (not required for Bootstrap) */
+    body { padding-top: 72px; }
+    .demo-card { border-radius: 1rem; }
+    .code-like { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .scroll-area {
+      height: 260px;
+      overflow: auto;
+      position: relative;
+      border-radius: 1rem;
+    }
+    .log-box {
+      height: 140px;
+      overflow: auto;
+      border-radius: 1rem;
+      background: #0b1220;
+      color: #e6edf3;
+      padding: .75rem;
+      font-size: .9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============== 1) Responsive Offcanvas Navbar (5.2 pattern) ============== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Bootstrap Features</a>
+
+      <!-- Toggler opens offcanvas -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainNavOC" aria-controls="mainNavOC">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Regular collapse for large screens -->
+      <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarLarge">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#theme">Theme</a></li>
+          <li class="nav-item"><a class="nav-link" href="#js">JS API</a></li>
+          <li class="nav-item"><a class="nav-link" href="#forms">Forms</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scrollspy">Scrollspy</a></li>
+        </ul>
+      </div>
+
+      <!-- Offcanvas for small/medium screens -->
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="mainNavOC"
+           aria-labelledby="mainNavOCLabel" style="--bs-offcanvas-width: 340px;">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="mainNavOCLabel">Menu</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+
+    <!-- Header -->
+    <header class="mb-4">
+      <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+        <div>
+          <h1 class="h3 mb-1">Bootstrap Features</h1>
+          <p class="text-muted mb-0">Features</p>
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary" id="btnResetAll">Reset demo</button>
+          <button class="btn btn-primary" id="btnQuickToast">Quick Toast</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============== 2) CSS Variables Theme Demo ============== -->
+    <section id="theme" class="mb-5">
+      <div class="card demo-card shadow-sm">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+              <h2 class="h4 mb-2">1) CSS Variables: Runtime Theming</h2>
+              <p class="text-muted mb-0">
+                Change Bootstrap's <span class="code-like">--bs-primary</span> without Sass compilation.
+              </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn btn-outline-success" id="setPrimaryGreen">Primary → Green</button>
+              <button class="btn btn-outline-info" id="setPrimaryCyan">Primary → Cyan</button>
+              <button class="btn btn-outline-warning" id="setPrimaryAmber">Primary → Amber</button>
+              <button class="btn btn-outline-secondary" id="resetPrimary">Reset Primary</button>
+            </div>
+          </div>
+
+          <hr>
+
+          <div class="row g-3">
+            <div class="col-lg-6">
+              <div class="p-3 border rounded-4">
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-primary">Primary Button</button>
+                  <button class="btn btn-outline-primary">Outline</button>
+                  <span class="badge text-bg-primary">Primary Badge</span>
+                  <span class="badge text-bg-secondary">Secondary Badge</span>
+                </div>
+                <p class="small text-muted mt-3 mb-0">
+                  Tip: inspect <span class="code-like">:root</span> in DevTools to see CSS variables.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="p-3 border rounded-4">
+                <p class="mb-2"><strong>Current primary:</strong> <span id="currentPrimary" class="code-like"></span></p>
+                <p class="mb-0 text-muted small">
+                  This demo updates only <span class="code-like">--bs-primary</span>. You can similarly adjust other variables
+                  like <span class="code-like">--bs-body-font-family</span>, <span class="code-like">--bs-border-radius</span>, etc.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== 3) JavaScript API Demos (Tooltip, Popover, Toast, Modal) ============== -->
+    <section id="js" class="mb-5">
+      <div class="card demo-card shadow-sm">
+        <div class="card-body">
+          <h2 class="h4 mb-2">2) Bootstrap JavaScript: Data API + Programmatic</h2>
+          <p class="text-muted mb-4">
+            Tooltips &amp; popovers are initialized via JS. Toast and modal show programmatic control + lifecycle events.
+          </p>
+
+          <div class="row g-3">
+            <!-- Tooltips / Popovers -->
+            <div class="col-lg-6">
+              <div class="p-3 border rounded-4 h-100">
+                <h3 class="h6">Tooltips &amp; Popovers</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" title="Tooltip: from data attributes + JS init">
+                    Normal Button
+                  </button>
+                  <button type="button" class="btn btn-outline-primary"
+                          data-bs-toggle="tooltip" data-bs-placement="top"
+                          title="Tooltip: from data attributes + JS init">
+                    Bootstrap Hover tooltip
+                  </button>
+
+                  <button type="button" class="btn btn-outline-secondary"
+                          data-bs-toggle="popover"
+                          data-bs-title="Popover title"
+                          data-bs-content="Popover content: useful for inline help.">
+                    Click popover
+                  </button>
+                </div>
+                <p class="small text-muted mt-3 mb-0">
+                  Note: tooltips/popovers require Popper (included in bootstrap.bundle).
+                </p>
+              </div>
+            </div>
+
+            <!-- Toast + Modal -->
+            <div class="col-lg-6">
+              <div class="p-3 border rounded-4 h-100">
+                <h3 class="h6">Toast + Modal (Programmatic + Events)</h3>
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-success" id="btnShowToast">Show Toast</button>
+                  <button class="btn btn-warning" id="btnOpenModal">Open Modal</button>
+                  <button class="btn btn-outline-light text-dark border" id="btnClearLog">Clear Log</button>
+                </div>
+
+                <div class="mt-3">
+                  <div class="log-box" id="eventLog" aria-label="Event log"></div>
+                  <p class="small text-muted mt-2 mb-0">
+                    Logs show modal lifecycle events (e.g., <span class="code-like">shown.bs.modal</span>).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== 4) Forms Validation Demo ============== -->
+    <section id="forms" class="mb-5">
+      <div class="card demo-card shadow-sm">
+        <div class="card-body">
+          <h2 class="h4 mb-2">3) Forms: Validation (Bootstrap Pattern)</h2>
+          <p class="text-muted mb-4">
+            Uses native HTML validation + <span class="code-like">.needs-validation</span> + <span class="code-like">was-validated</span>.
+          </p>
+
+          <form class="needs-validation" novalidate id="demoForm" method="get" action="https://www.google.com">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Full name</label>
+                <input type="text" class="form-control" required minlength="3" placeholder="e.g., Prabhath Gunathilake">
+                <div class="invalid-feedback">Please enter at least 3 characters.</div>
+                <div class="valid-feedback">Looks good!</div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" required placeholder="name@example.com">
+                <div class="invalid-feedback">Please enter a valid email.</div>
+                <div class="valid-feedback">Valid email.</div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Role</label>
+                <select class="form-select" required>
+                  <option value="">Choose...</option>
+                  <option>Undergraduate</option>
+                  <option>Academic staff</option>
+                  <option>Developer</option>
+                </select>
+                <div class="invalid-feedback">Please select a role.</div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" required minlength="6">
+                <div class="invalid-feedback">Minimum 6 characters.</div>
+              </div>
+
+              <div class="col-md-4">
+                <label class="form-label">Agree</label>
+                <div class="form-check mt-2">
+                  <input class="form-check-input" type="checkbox" value="" id="agreeCheck" required>
+                  <label class="form-check-label" for="agreeCheck">
+                    I agree to terms
+                  </label>
+                  <div class="invalid-feedback">You must agree before submitting.</div>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <button class="btn btn-primary" type="submit">Submit (Validate)</button>
+                <button class="btn btn-outline-secondary ms-2" type="button" id="btnResetForm">Reset form</button>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== 5) Scrollspy Demo ============== -->
+    <section id="scrollspy" class="mb-5">
+      <div class="card demo-card shadow-sm">
+        <div class="card-body">
+          <h2 class="h4 mb-2">4) Scrollspy: “Docs-style” navigation</h2>
+          <p class="text-muted mb-4">
+            Scroll a container; the nav updates automatically.
+          </p>
+
+          <div class="row g-3">
+            <div class="col-md-4">
+              <nav id="toc" class="list-group">
+                <a class="list-group-item list-group-item-action" href="#sec-1">Section 1</a>
+                <a class="list-group-item list-group-item-action" href="#sec-2">Section 2</a>
+                <a class="list-group-item list-group-item-action" href="#sec-3">Section 3</a>
+              </nav>
+
+              <div class="alert alert-info mt-3 mb-0">
+                <div class="small">
+                  Container uses:
+                  <div class="code-like mt-2">
+                    data-bs-spy="scroll"<br>
+                    data-bs-target="#toc"<br>
+                    data-bs-smooth-scroll="true"
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-8">
+              <div class="scroll-area border p-3"
+                   data-bs-spy="scroll" data-bs-target="#toc" data-bs-smooth-scroll="true"
+                   tabindex="0">
+                <h4 id="sec-1">Section 1</h4>
+                <p>
+                  Bootstrap Scrollspy is great for long docs, policies, sustainability reports, and multi-step forms.
+                  Scroll within this box to see the table of contents update.
+                </p>
+                <p class="text-muted">
+                  Utilities demo: <span class="badge text-bg-primary">text-bg-primary</span>
+                  <span class="badge text-bg-success">text-bg-success</span>
+                  <span class="badge text-bg-warning">text-bg-warning</span>
+                </p>
+
+                <hr>
+
+                <h4 id="sec-2">Section 2</h4>
+                <p>
+                  You can combine Scrollspy with a sticky TOC, offcanvas TOC for mobile, and smooth scrolling.
+                </p>
+                <div class="d-flex gap-2 flex-wrap">
+                  <div class="p-2 border rounded-3">d-flex</div>
+                  <div class="p-2 border rounded-3">gap-2</div>
+                  <div class="p-2 border rounded-3">flex-wrap</div>
+                </div>
+
+                <hr>
+
+                <h4 id="sec-3">Section 3</h4>
+                <p>
+                  Helpers/utilities can reduce custom CSS. Use spacing, positioning, display, and text utilities consistently.
+                </p>
+                <div class="p-3 bg-light rounded-4">
+                  <div class="d-flex align-items-center justify-content-between">
+                    <span class="fw-semibold">Utility example</span>
+                    <span class="text-muted small">rounded-4 • bg-light</span>
+                  </div>
+                  <div class="progress mt-2" role="progressbar" aria-label="progress" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 62%;">62%</div>
+                  </div>
+                </div>
+
+                <p class="mt-3 mb-0 small text-muted">End of scroll area.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-muted small pb-4">
+      Built with Bootstrap 5.2 (CDN) • No build tools • Single-file demo
+    </footer>
+
+  </main>
+
+  <!-- ============== Modal ============== -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header">
+          <h5 class="modal-title" id="demoModalLabel">Modal + Lifecycle Events</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          This modal is opened programmatically via JavaScript.
+          <hr>
+          <div class="alert alert-secondary mb-0">
+            Watch the event log for <span class="code-like">show.bs.modal</span>, <span class="code-like">shown.bs.modal</span>,
+            <span class="code-like">hide.bs.modal</span>, <span class="code-like">hidden.bs.modal</span>.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" id="btnModalToast">Toast from modal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== Toast Container ============== -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="demoToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Bootstrap 5.2</strong>
+        <small>now</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        Hello! This toast was triggered programmatically.
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.2.3 JS Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ===================== Helpers =====================
+    const root = document.documentElement;
+    const getVar = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+    const setVar = (name, value) => root.style.setProperty(name, value);
+
+    const logEl = document.getElementById('eventLog');
+    const log = (msg) => {
+      const time = new Date().toLocaleTimeString();
+      logEl.innerHTML += `<div><span class="text-info">${time}</span> — ${msg}</div>`;
+      logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    // ===================== 1) CSS Variables Demo =====================
+    const defaultPrimary = getVar('--bs-primary');
+    const currentPrimaryEl = document.getElementById('currentPrimary');
+
+    function refreshPrimaryLabel() {
+      currentPrimaryEl.textContent = getVar('--bs-primary') || '(not set)';
+    }
+    refreshPrimaryLabel();
+
+    document.getElementById('setPrimaryGreen').onclick = () => { setVar('--bs-primary', '#198754'); refreshPrimaryLabel(); };
+    document.getElementById('setPrimaryCyan').onclick  = () => { setVar('--bs-primary', '#0dcaf0'); refreshPrimaryLabel(); };
+    document.getElementById('setPrimaryAmber').onclick = () => { setVar('--bs-primary', '#ffc107'); refreshPrimaryLabel(); };
+    document.getElementById('resetPrimary').onclick    = () => { setVar('--bs-primary', defaultPrimary); refreshPrimaryLabel(); };
+
+    // ===================== 2) Tooltips & Popovers (init required) =====================
+    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+    tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+
+    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+    popoverTriggerList.map(el => new bootstrap.Popover(el));
+
+    // ===================== 3) Toast (programmatic) =====================
+    const toastEl = document.getElementById('demoToast');
+    const toast = new bootstrap.Toast(toastEl, { delay: 2200 });
+
+    document.getElementById('btnShowToast').onclick = () => {
+      toast.show();
+      log('Toast.show() called');
+    };
+
+    document.getElementById('btnQuickToast').onclick = () => {
+      toast.show();
+      log('Quick toast from header');
+    };
+
+    // ===================== 4) Modal (programmatic + events) =====================
+    const modalEl = document.getElementById('demoModal');
+    const modal = new bootstrap.Modal(modalEl, { backdrop: true, keyboard: true });
+
+    document.getElementById('btnOpenModal').onclick = () => modal.show();
+    document.getElementById('btnModalToast').onclick = () => toast.show();
+
+    ['show.bs.modal','shown.bs.modal','hide.bs.modal','hidden.bs.modal'].forEach(evt => {
+      modalEl.addEventListener(evt, () => log(`Modal event: <span class="code-like">${evt}</span>`));
+    });
+
+    document.getElementById('btnClearLog').onclick = () => { logEl.innerHTML = ''; };
+
+    // ===================== 5) Form Validation Pattern =====================
+    (function () {
+      const form = document.getElementById('demoForm');
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          log('Form blocked: invalid fields detected');
+        } else {
+          event.preventDefault();
+          log('Form submitted (demo prevented actual submit)');
+          toast.show();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    })();
+
+    document.getElementById('btnResetForm').onclick = () => {
+      const form = document.getElementById('demoForm');
+      form.reset();
+      form.classList.remove('was-validated');
+      log('Form reset');
+    };
+
+    // ===================== Reset All =====================
+    document.getElementById('btnResetAll').onclick = () => {
+      setVar('--bs-primary', defaultPrimary);
+      refreshPrimaryLabel();
+      document.getElementById('demoForm').reset();
+      document.getElementById('demoForm').classList.remove('was-validated');
+      logEl.innerHTML = '';
+      log('Demo reset');
+    };
+  </script>
+
+</body>
+</html>
